@@ -1,0 +1,11 @@
+.git
+.gradle
+**/build
+**/.cxx
+**/local.properties
+*.iml
+.idea
+keystore
+keystore.asc
+fastlane-api.json
+fastlane-api.json.asc

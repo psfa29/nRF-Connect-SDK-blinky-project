@@ -1,0 +1,23 @@
+#!/bin/bash
+
+set -e
+
+IMAGE_NAME=blinky-build
+CONTAINER_NAME=blinky-container
+
+echo "Building Docker image..."
+docker build -t $IMAGE_NAME .
+
+echo "Running container..."
+docker rm -f $CONTAINER_NAME 2>/dev/null || true
+docker run --name $CONTAINER_NAME $IMAGE_NAME ./gradlew assembleNativeDebug
+
+echo "Extracting APK..."
+mkdir -p build
+docker cp $CONTAINER_NAME:/workspace/app/build/outputs/apk/ ./build
+
+docker rm $CONTAINER_NAME
+
+APK_PATH=$(find build -name "*.apk" | head -n 1)
+
+echo "Binary is under $PWD/$APK_PATH"
